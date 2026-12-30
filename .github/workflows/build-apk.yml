@@ -17,19 +17,10 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
-      - name: Verify Android SDK and install packages
-        env:
-          ANDROID_HOME: ${{ runner.temp }}/android-sdk
-        run: |
-          echo "Android SDK setup handled by runner"
-          sdkmanager --version
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-      - name: Install Android SDK packages (disabled duplicate)
-        if: false
-        run: |
-          yes | sdkmanager --licenses
-          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
